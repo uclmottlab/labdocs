@@ -51,6 +51,22 @@ You can run commands in the singularity container using `singularity exec`. For 
 singularity exec samtools.squashfs samtools --help
 ```
 
+For long-term maintainability, it may be more convenient to list the packages required in a "manifest" file. For example, to build the same image as above, you can create a `manifest.scm` file with:
+```
+(specifications->manifest
+ '("bash"
+   "coreutils"
+   "findutils"
+   "gawk"
+   "grep"
+   "sed"
+   "samtools"))
+```
+and then run:
+```
+guix pack -f squashfs -m manifest.scm
+```
+
 ## Guix channels—when base Guix does not have the packages you need
 
 Base Guix may not always have the packages you need. Additional Guix packages are available in other repositories known as *channels*. Some channels of interest include
